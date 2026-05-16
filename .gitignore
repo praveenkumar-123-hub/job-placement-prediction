@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+toy_model.pkl
+debug_model.py
+search_zero.py
+analyze_boundary.py
+test_swap.py
+inspect_model.py
+test_model.py

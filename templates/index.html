@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Machine Learning Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Placement Predictor</h1>
+        <p class="description">
+            Enter your <strong>EQ Score</strong> and <strong>CGPA</strong> below to predict your placement status. 
+            <br><small>(Note: A minimum CGPA of 5.0 is required for placement consideration.)</small>
+        </p>
+        
+        <form action="/predict" method="POST">
+            <div class="input-group">
+                <label for="feature1">EQ Score (0 - 100)</label>
+                <input type="number" step="any" id="feature1" name="feature1" placeholder="Enter EQ Score (e.g. 75)" min="0" max="100" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="feature2">CGPA (0 - 10.0)</label>
+                <input type="number" step="any" id="feature2" name="feature2" placeholder="Enter CGPA (e.g. 8.5)" min="0" max="10" required>
+            </div>
+            
+            <button type="submit" class="predict-btn">Check Placement Status</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card {{ result_class }}">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
